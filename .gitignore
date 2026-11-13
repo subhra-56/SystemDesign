@@ -21,3 +21,7 @@ __pycache__/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Notebook & visual artifacts
+system_design_notebook.md
+system_design_visual_notebook.html
