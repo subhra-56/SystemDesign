@@ -1,0 +1,51 @@
+================================================================================
+MACHINE-CODING PROBLEM: IN-MEMORY URL SHORTENER SERVICE (TINYURL)
+================================================================================
+
+Objective:
+Design and implement an in-memory, thread-safe URL Shortener Service in Python.
+
+--------------------------------------------------------------------------------
+FUNCTIONAL REQUIREMENTS:
+--------------------------------------------------------------------------------
+
+1. Shorten URL:
+   - Method signature:
+     shorten(long_url: str, custom_alias: str | None = None, ttl_seconds: int | None = None) -> str
+   - Takes a long URL and returns a complete short URL (e.g. "https://tiny.url/{code}").
+   - If a custom_alias is provided:
+     * If the alias is available, use it.
+     * If the alias is already taken, reject the request with an appropriate error (e.g., ValueError or custom exception).
+   - If no custom alias is provided:
+     * Automatically generate a unique, collision-free short code using Base62 encoding over a numerical ID.
+
+2. Resolve Short URL (Redirection lookup):
+   - Method signature:
+     resolve(short_url: str) -> str | None
+   - Takes a short URL (or short code), increments its access/click counter, and returns the original long URL.
+   - If the short URL does not exist or has expired past its TTL, return None.
+
+3. Click Analytics:
+   - Method signature:
+     get_analytics(short_url: str) -> dict | None
+   - Returns metadata and metrics for a given link:
+     * total_clicks: int
+     * long_url: str
+     * created_at: float / timestamp
+     * expires_at: float | None
+
+4. Link Expiration (TTL):
+   - Support an optional ttl_seconds parameter when shortening.
+   - Once expired, resolve() must treat the link as dead (return None).
+
+--------------------------------------------------------------------------------
+ENGINEERING & DESIGN EXPECTATIONS:
+--------------------------------------------------------------------------------
+- Clean Object-Oriented Design (SOLID principles).
+- Clear separation of concerns:
+  1. Base62 Encoding logic (independent utility / encoder)
+  2. ID Generation mechanism (e.g., Snowflake, counter, or sequence)
+  3. Storage / Repository layer (interface + in-memory implementation)
+  4. Core Service layer orchestrating the flow
+- Thread safety across concurrent shortening and resolution requests.
+================================================================================
