@@ -1,0 +1,9 @@
+PROBLEM: IN-MEMORY NEWS FEED SYSTEM
+
+Design an in-memory News Feed service supporting:
+1. publish_post(user_id, content)
+2. follow(follower_id, followee_id) / unfollow(follower_id, followee_id)
+3. get_news_feed(user_id) -> list of posts from followed users, newest first
+
+Key Requirement:
+- Hybrid Fanout: Push to followers' feed caches for regular users; Pull on-demand for celebrities (high follower count).
